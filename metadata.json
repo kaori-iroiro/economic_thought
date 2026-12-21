@@ -1,0 +1,6 @@
+{
+  "name": "经济思想史——从亚当·斯密到马歇尔",
+  "description": "未来废土科技风数字档案交互演示系统：梳理从亚当·斯密古典经济学、边际主义革命到马歇尔新古典经济学体系的演进脉络。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

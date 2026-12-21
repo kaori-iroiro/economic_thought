@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-serif: "Noto Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090A0B;
+  --color-charcoal: #111315;
+  --color-steel: #181B1E;
+  --color-ash: #8E969A;
+  --color-frost: #F2F4F3;
+  --color-lime-acid: #C8F904;
+  --color-signal-amber: #FF6B35;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090A0B;
+    color: #F2F4F3;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  section[id^="part-"] {
+    scroll-margin-top: 3.5rem;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090A0B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #272B2E;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C8F904;
+  }
+}
+
+/* Archival grid background utility */
+.archive-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(242, 244, 243, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 244, 243, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Mathematical coordinate grid for Marginalism & Marshall */
+.math-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(200, 249, 4, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 249, 4, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(242, 244, 243, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 244, 243, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+/* Subtle CRT / microfiche scanline texture (static, zero continuous repaint) */
+.scanline-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* Portrait scan-bar hover transition */
+.portrait-scan-line {
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+.group:hover .portrait-scan-line,
+.group:focus-visible .portrait-scan-line {
+  transform: translateY(300%);
+  opacity: 0.7;
+}
+
+/* Smooth reveal animation for sections */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-in {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .portrait-scan-line,
+  .reveal-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
